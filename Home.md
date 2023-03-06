@@ -1,6 +1,6 @@
 `node-doix-http-cookie-redis` is a plug in for the [`doix`](https://github.com/do-/node-doix) framework providing an HTTP cookie based session mechanism using [Redis](https://redis.io) for state storage.
 
-# Installing
+# Installation
 ```
 npm install doix-http-cookie-redis
 ```
