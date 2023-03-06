@@ -30,7 +30,7 @@ module.exports = class extends WebService {
 After that for each [`job`](https://github.com/do-/node-doix/wiki/Job) produced with that WebService:
 * if the incoming HTTP request has the cookie `name` set, its value will be considered the session ID and `job.user` will be fetched from the Redis cache by the key `prefix + ID`;
 * if by the `end` event the `job.user` property is defined an not `null`, the Redis cache will contain the JSON serialized `job.user` value stored by the corresponding key to be expired in `ttl` minutes;
-* if `job.user` is null or undefined on `start` but defined and not `null` by the `end`, a new session ID will be generated (as [crypto.randomUUID](https://nodejs.org/api/crypto.html#cryptorandomuuidoptions)) the `Set-Cookie` HTTP header will be issued to store it on the client;
+* if `job.user` is null or undefined on `start` but defined and not `null` by the `end`, a new session ID will be generated (as [crypto.randomUUID](https://nodejs.org/api/crypto.html#cryptorandomuuidoptions)) and the `Set-Cookie` HTTP header will be issued to store it on the client;
 * if `job.user` defined and not `null` on `start` but is null or undefined by the `end` the `Set-Cookie` HTTP header will be issued to erase the previously used session ID.
 
 # Options
