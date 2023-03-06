@@ -20,8 +20,9 @@ module.exports = class extends WebService {
 ```
 
 # Options
-| Name | Default | Description | Note
-| ---- | -- | -- | -- |
-| `name` | `'sid'` | name of the cookie |
-| `ttl` | 60 | time to live, in minutes | affects the Redis [set](https://redis.io/commands/set/) command's `EX` option
-| `prefix` | `''` | prepended to the session ID to form the key for Redis cache |
+| Name | Type | Default | Description | Note
+| ---- | -- | -- | -- | -- |
+| `name` | String | `'sid'` | name of the cookie |
+| `ttl` | int | 60 | time to live, in minutes | multiplied by 60, passed to the Redis [set](https://redis.io/commands/set/) command as the `EX` option
+| `db` | Object | | options for the Redis [driver](https://github.com/redis/node-redis)'s `createClient` method
+| `prefix` | String |  `''` | prepended to the session ID to form the key for Redis cache |
