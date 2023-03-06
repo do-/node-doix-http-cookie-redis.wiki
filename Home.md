@@ -14,7 +14,15 @@ const {CookieRedis} = require ('doix-http-cookie-redis')
 module.exports = class extends WebService {
   constructor (app, o) {
     super (/*...*/)
-    new CookieRedis ({/*...options...*/}).plugInto (this)
+    new CookieRedis ({
+//      name: 'sid',
+//      ttl: 60,
+//      prefix: 'session_',
+        db: {
+          host: "127.0.0.1",
+          port: 6379,
+        },
+    }).plugInto (this)
   }
 }
 ```
