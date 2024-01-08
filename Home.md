@@ -38,5 +38,5 @@ After that for each [`job`](https://github.com/do-/node-doix/wiki/Job) produced 
 | ---- | -- | -- | -- | -- |
 | `name` | String | `'sid'` | name of the cookie |
 | `ttl` | int | 60 | time to live, in minutes | multiplied by 60, passed to the Redis [set](https://redis.io/commands/set/) command as the `EX` option
-| `db` | Object | | options for the Redis [driver](https://github.com/redis/node-redis)'s `createClient` method
+| `db` | String | Redis connection name | the Redis [connection](https://github.com/redis/node-redis) instance must be available as `this [db]` in a [Job](https://github.com/do-/node-doix/wiki/Job) instance
 | `prefix` | String |  `''` | prepended to the session ID to form the key for Redis cache |
